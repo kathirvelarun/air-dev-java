@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: air
+      POSTGRES_USER: air
+      POSTGRES_PASSWORD: air
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U air"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  air-agent:
+    build:
+      context: ./air-agent
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      DATABASE_URL: postgresql+asyncpg://air:air@postgres:5432/air
+      AIR_BACKEND_BASE_URL: http://air-backend:8080
+      AIR_INTERNAL_API_KEY: dev-internal-key-change-in-prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+
+  air-backend:
+    build:
+      context: .
+      dockerfile: air-backend/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/air
+      SPRING_DATASOURCE_USERNAME: air
+      SPRING_DATASOURCE_PASSWORD: air
+      AIR_AGENT_BASE_URL: http://air-agent:8000
+      AIR_INTERNAL_API_KEY: dev-internal-key-change-in-prod
+      JWT_SECRET: dev-jwt-secret-change-in-prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+      air-agent:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  ollama_data:

@@ -1,0 +1,113 @@
+:root {
+  /* Blue scale */
+  --blue-700: #004b8d;
+  --blue-600: #005aa8;
+  --blue-500: #006fcf;
+  --blue-100: #e6f2fa;
+  --blue-deep: #00175a;
+
+  /* Gray scale */
+  --gray-900: #000000;
+  --gray-800: #333333;
+  --gray-600: #5e5e5e;
+  --gray-500: #6f6f6f;
+  --gray-400: #8b8b8b;
+  --gray-200: #d9d9d9;
+  --gray-100: #e8e8e8;
+  --gray-50:  #f2f3f3;
+  --white:    #ffffff;
+
+  /* Semantic */
+  --green-600: #008767;
+  --amber-500: #f5a623;
+  --red-600:   #c40000;
+
+  /* Color aliases */
+  --color-primary:          var(--blue-500);
+  --color-primary-hover:    var(--blue-600);
+  --color-primary-active:   var(--blue-700);
+  --color-primary-soft:     var(--blue-100);
+  --color-brand-deep:       var(--blue-deep);
+
+  --color-body:             var(--gray-800);
+  --color-body-secondary:   var(--gray-600);
+  --color-muted:            var(--gray-500);
+  --color-muted-soft:       var(--gray-400);
+  --color-ink-strong:       var(--gray-900);
+
+  --color-hairline:         var(--gray-200);
+  --color-hairline-soft:    var(--gray-100);
+
+  --color-canvas:           var(--white);
+  --color-surface-soft:     var(--gray-50);
+  --color-surface-blue:     var(--blue-100);
+
+  --color-on-primary:       var(--white);
+  --color-on-dark:          var(--white);
+  --color-focus:            var(--blue-500);
+
+  --color-success:          var(--green-600);
+  --color-warning:          var(--amber-500);
+  --color-error:            var(--red-600);
+
+  /* Typography */
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --text-display-size:   30px;
+  --text-title-lg:       24px;
+  --text-title-md:       20px;
+  --text-title-sm:       18px;
+  --text-body-md:        16px;
+  --text-body-sm:        15px;
+  --text-caption:        13px;
+  --text-button:         16px;
+  --weight-medium:       500;
+  --weight-semibold:     600;
+
+  /* Spacing */
+  --space-xxs:  4px;
+  --space-xs:   8px;
+  --space-sm:   12px;
+  --space-base: 16px;
+  --space-md:   24px;
+  --space-lg:   32px;
+  --space-xl:   48px;
+  --space-xxl:  64px;
+
+  /* Radii */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-hairline:  0 0 0 1px var(--color-hairline);
+  --shadow-soft-lift: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-card:      0 4px 16px rgba(0, 0, 0, 0.10);
+
+  --container-max: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  color: var(--color-body);
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button { font-family: var(--font-sans); }
+input, select, textarea { font-family: var(--font-sans); }
